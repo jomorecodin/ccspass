@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recargar Créditos - CaracasPass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="recharge.css">
+</head>
+<body>
+    <div class="recharge-container">
+        <div class="recharge-header">
+            <a href="app.html" class="back-link">← Volver a la App</a>
+            <h1 class="main-title">Rellena tus Créditos</h1>
+        </div>
+
+        <div class="conversion-module">
+            <span>1 USD</span>
+            <span class="arrow">→</span>
+            <span><span id="bcv-rate">36.50</span> Bs <small>(Tasa BCV)</small></span>
+            <span class="arrow">→</span>
+            <span>1 Crédito</span>
+        </div>
+
+        <div class="usage-examples">
+            <h4>Ejemplos de uso:</h4>
+            <ul>
+                <li>Un día de Gym: <strong>3 Créditos</strong></li>
+                <li>Una clase de Pilates: <strong>5 Créditos</strong></li>
+                <li>Acceso a Spa: <strong>6 Créditos</strong></li>
+            </ul>
+        </div>
+
+        <div class="payment-selection">
+            <h2 class="section-title">Selecciona tu método de pago</h2>
+            <div class="payment-tabs">
+                <button class="payment-tab active" data-form="card">Tarjeta Internacional</button>
+                <button class="payment-tab" data-form="card-national">Tarjeta Nacional</button>
+                <button class="payment-tab" data-form="pago-movil">Pago Móvil</button>
+                <button class="payment-tab" data-form="cash">Efectivo en Oficina</button>
+            </div>
+
+            <div class="payment-forms">
+                <!-- Formulario Tarjeta (Internacional y Nacional) -->
+                <form id="form-card" class="payment-form">
+                    <input type="text" placeholder="Número de Tarjeta" required>
+                    <input type="text" placeholder="Nombre en la Tarjeta" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="MM/AA" required>
+                        <input type="text" placeholder="CVC" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Pagar</button>
+                </form>
+                <form id="form-card-national" class="payment-form hidden">
+                     <input type="text" placeholder="Número de Tarjeta" required>
+                    <input type="text" placeholder="Nombre en la Tarjeta" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="MM/AA" required>
+                        <input type="text" placeholder="CVC" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Pagar</button>
+                </form>
+
+                <!-- Formulario Pago Móvil -->
+                <form id="form-pago-movil" class="payment-form hidden">
+                    <input type="text" placeholder="Banco Emisor" required>
+                    <input type="tel" placeholder="Número de Teléfono" required>
+                    <input type="text" placeholder="Cédula de Identidad" required>
+                    <button type="submit" class="btn-primary">Generar Instrucciones de Pago</button>
+                </form>
+
+                <!-- Info Efectivo -->
+                <div id="form-cash" class="payment-form hidden">
+                    <p>Puedes pagar en efectivo directamente en nuestra oficina.</p>
+                    <p><strong>Dirección:</strong> Av. Francisco de Miranda, Torre la Previsora, Piso 10, Oficina 10-A, Caracas.</p>
+                    <p><strong>Horario:</strong> Lunes a Viernes, 9:00 AM - 4:00 PM.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="recharge.js"></script>
+</body>
+</html>

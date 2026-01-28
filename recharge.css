@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --bg-dark: #12151C;
+    --bg-light: #1A202C;
+    --text-light: #E2E8F0;
+    --text-secondary: #A0AEC0;
+    --accent-color: #4FD1C5;
+    --border-color: #2D3748;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.recharge-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+.recharge-header {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+.back-link:hover {
+    color: var(--text-light);
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.conversion-module {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-light);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0 30px;
+    font-weight: 600;
+}
+
+.conversion-module .arrow {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.usage-examples {
+    margin-bottom: 40px;
+    background-color: var(--bg-light);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.usage-examples h4 {
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+.usage-examples ul {
+    list-style: none;
+    padding-left: 0;
+}
+.usage-examples li {
+    margin-bottom: 5px;
+}
+
+.payment-selection {
+    background-color: var(--bg-light);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.payment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.payment-tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-light);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.payment-tab.active {
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+    border-color: var(--accent-color);
+}
+
+.payment-form {
+    background-color: var(--bg-dark);
+    padding: 25px;
+    border-radius: 12px;
+    animation: fadeIn 0.5s ease;
+}
+
+.payment-form.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.payment-form input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.payment-form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 8px;
+    color: var(--bg-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+#form-cash p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}

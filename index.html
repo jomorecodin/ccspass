@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaracasPass - Acceso</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Columna Izquierda - Información -->
+        <div class="info-column">
+            <div class="info-content">
+                <h1 class="logo">CaracasPass</h1>
+                <p>
+                    Un solo plan, cientos de opciones. Con CaracasPass, obtienes créditos mensuales 
+                    para explorar los mejores gimnasios, estudios y spas de Caracas. Reserva una 
+                    clase de pilates, un día de gym o una sesión de pádel, todo desde una misma app.
+                </p>
+            </div>
+        </div>
+
+        <!-- Columna Derecha - Formularios -->
+        <div class="form-column">
+            <div class="form-container">
+                <div class="tabs">
+                    <button class="tab-link active" data-tab="login">Iniciar Sesión</button>
+                    <button class="tab-link" data-tab="register">Registrarse</button>
+                </div>
+
+                <!-- Formulario de Login -->
+                <div id="login" class="tab-content active">
+                    <h2>Bienvenido de vuelta</h2>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="login-email">Correo Electrónico</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Contraseña</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                    </form>
+                </div>
+
+                <!-- Formulario de Registro -->
+                <div id="register" class="tab-content">
+                    <h2>Crea tu cuenta</h2>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label for="register-email">Correo Electrónico</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-password">Contraseña</label>
+                            <input type="password" id="register-password" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Registrarse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

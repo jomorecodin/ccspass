@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaracasPass - Tu App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">CaracasPass</h1>
+        <div class="navbar-nav">
+            <a href="#">Inicio</a>
+            <a href="/merchant_form.html">Para Comercios</a>
+            <a href="#">Mi Perfil</a>
+            <button id="logout-button">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Sección "¿Cómo funciona CaracasPass?" -->
+        <section class="section">
+            <h2 class="section-title">¿Cómo funciona CaracasPass?</h2>
+            <div class="how-it-works-grid">
+                <div class="how-it-works-item">
+                    <h3>1. Elige tu Plan</h3>
+                    <p>Selecciona el plan de créditos que mejor se adapte a tu estilo de vida.</p>
+                </div>
+                <div class="how-it-works-item">
+                    <h3>2. Explora y Reserva</h3>
+                    <p>Usa tus créditos para reservar en gimnasios, estudios y spas afiliados.</p>
+                </div>
+                <div class="how-it-works-item">
+                    <h3>3. Disfruta</h3>
+                    <p>Accede a tus reservas con tu pase digital y vive nuevas experiencias.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección "Descubre tu próxima actividad" - Carrusel de Categorías -->
+        <section class="section carousel-container">
+            <h2 class="section-title">Descubre tu próxima actividad</h2>
+            <div id="category-carousel">
+                <!-- Categorías se cargarán aquí dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección "Explora nuestros comercios aliados" - Cuadrícula de Comercios -->
+        <section class="section grid-container">
+            <h2 class="section-title">Explora nuestros comercios aliados</h2>
+            <div id="venue-grid">
+                <!-- Comercios se cargarán aquí dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- NUEVA Sección: "Recargar Créditos" (Diseño Estético Refinado) -->
+        <section class="section" id="recharge-section" style="margin-top: 4rem;">
+            <h2 class="section-title">Recarga tus Créditos</h2>
+
+            <!-- Widget de Tasa de Cambio -->
+            <div class="how-it-works-item" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+                <h3 style="color: var(--text-dark); font-size: 1rem; margin-bottom: 1rem;">TASA DE CAMBIO DE CRÉDITOS</h3>
+                <div style="display: flex; justify-content: center; align-items: center; gap: 1.5rem; font-size: 1.2rem; font-weight: 600;">
+                    <span>[USD] 1</span>
+                    <span style="color: var(--accent-color);">➔</span>
+                    <span id="bcv-rate">36.50 Bs</span>
+                    <span style="color: var(--accent-color);">➔</span>
+                    <span>1 Crédito</span>
+                </div>
+            </div>
+
+            <!-- Ejemplos de Uso "Cashea-like" -->
+            <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 3rem 0;">
+                <div class="category-card" style="min-width: 220px;">
+                    <h4 style="margin: 0; color: var(--text-light);">3 créditos</h4>
+                    <p style="color: var(--text-dark); margin: 0;">1 día en gym</p>
+                </div>
+                <div class="category-card" style="min-width: 220px;">
+                    <h4 style="margin: 0; color: var(--text-light);">5 créditos</h4>
+                    <p style="color: var(--text-dark); margin: 0;">1 sesión de pilates</p>
+                </div>
+                <div class="category-card" style="min-width: 220px;">
+                    <h4 style="margin: 0; color: var(--text-light);">8 créditos</h4>
+                    <p style="color: var(--text-dark); margin: 0;">1 clase de pádel</p>
+                </div>
+            </div>
+
+            <!-- Título Medios de Pago -->
+            <h3 class="section-title" style="font-size: 1.8rem; margin-top: 4rem; margin-bottom: 2rem;">Selecciona tu método de pago</h3>
+
+            <!-- Cuadrícula de Medios de Pago -->
+            <div class="how-it-works-grid" style="max-width: 800px; margin: 0 auto;">
+                <a href="/recharge_card_international.html" class="how-it-works-item payment-method-card" style="text-decoration: none;">
+                    <h3>[i]</h3>
+                    <p style="color: var(--text-light); font-weight: 600;">Tarjeta Internacional</p>
+                </a>
+                <a href="/recharge_card_national.html" class="how-it-works-item payment-method-card" style="text-decoration: none;">
+                    <h3>[i]</h3>
+                    <p style="color: var(--text-light); font-weight: 600;">Tarjeta Nacional</p>
+                </a>
+                <a href="/recharge_pago_movil.html" class="how-it-works-item payment-method-card" style="text-decoration: none;">
+                    <h3>[i]</h3>
+                    <p style="color: var(--text-light); font-weight: 600;">Pago Móvil</p>
+                </a>
+                <a href="/recharge_efectivo.html" class="how-it-works-item payment-method-card" style="text-decoration: none;">
+                    <h3>[i]</h3>
+                    <p style="color: var(--text-light); font-weight: 600;">Efectivo en Oficina</p>
+                </a>
+                <a href="/recharge_cripto.html" class="how-it-works-item payment-method-card" style="text-decoration: none;">
+                    <h3>[i]</h3>
+                    <p style="color: var(--text-light); font-weight: 600;">Cripto Wallet</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>

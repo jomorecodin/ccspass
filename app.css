@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --bg-dark: #12151C;
+    --bg-light: #1A202C;
+    --text-light: #E2E8F0;
+    --text-secondary: #A0AEC0;
+    --accent-color: #4FD1C5;
+    --border-color: #2D3748;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+/* --- Barra de Navegación --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 70px;
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.navbar-center a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.navbar-center a:hover {
+    color: var(--text-light);
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+    padding: 70px 5% 0; /* Padding top para dejar espacio a la navbar */
+}
+
+/* --- Carrusel de Categorías --- */
+.category-filters {
+    padding: 30px 0;
+}
+
+.carousel-container {
+    overflow: hidden;
+}
+
+.carousel-items {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 15px; /* Para que la sombra del scrollbar no se corte */
+    scrollbar-width: none; /* Firefox */
+}
+
+.carousel-items::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, and Opera */
+}
+
+.carousel-item {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.carousel-item:hover {
+    background-color: var(--border-color);
+}
+
+.carousel-item.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--bg-dark);
+    font-weight: 600;
+}
+
+/* --- Sección Cómo Funciona --- */
+.how-it-works {
+    background-color: var(--bg-light);
+    border-radius: 12px;
+    padding: 40px;
+    margin: 40px 0;
+}
+
+.how-it-works-content {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.how-it-works-column {
+    flex: 1;
+}
+
+.conversion-widget {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-dark);
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.conversion-widget .arrow {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.explanation-text {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.steps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.steps-list li {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.steps-list strong {
+    color: var(--accent-color);
+}
+
+.recharge-cta {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-primary-link {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 8px;
+    color: var(--bg-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary-link:hover {
+    background-color: #63E2D4;
+}
+
+/* --- Grid de Actividades --- */
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    min-height: 200px; /* Para que el mensaje de 'cargando' se vea bien */
+}
+
+@media (max-width: 900px) {
+    .how-it-works-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.venue-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 400px;
+    cursor: pointer;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.4s ease;
+}
+
+.venue-card:hover .card-image {
+    transform: scale(1.05);
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 20%, transparent);
+    color: white;
+}
+
+.card-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 5px 0 10px;
+}
+
+.card-credits {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    margin-right: 20px;
+}
+
+.btn-outline:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+}
+
+
+/* --- Estilos del Modal --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: var(--bg-light);
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+    transform: scale(1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.modal-overlay.hidden .modal-content {
+    transform: scale(0.9);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+.conversion-module {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-dark);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0 30px;
+    font-weight: 600;
+}
+
+.conversion-module .arrow {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.usage-examples {
+    margin-bottom: 30px;
+    background-color: var(--bg-dark);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.usage-examples h4 {
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+.usage-examples ul {
+    list-style: none;
+    padding-left: 0;
+}
+.usage-examples li {
+    margin-bottom: 5px;
+}
+
+
+.payment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.payment-tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-light);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.payment-tab.active {
+    background-color: var(--accent-color);
+    color: var(--bg-dark);
+    border-color: var(--accent-color);
+}
+
+.payment-form {
+    background-color: var(--bg-dark);
+    padding: 25px;
+    border-radius: 12px;
+    animation: fadeIn 0.5s ease;
+}
+
+.payment-form.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.payment-form input {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--input-bg, #2d3748);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.payment-form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent-color);
+    border: none;
+    border-radius: 8px;
+    color: var(--bg-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+#form-cash p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
