@@ -6,7 +6,7 @@ import { supabase } from '../../config/supabase';
 
 const TopNavbar = ({ navigation }) => (
   <View style={styles.navbar}>
-    <Text style={styles.logo}>CaracasPass</Text>
+    <Image source={require('../../assets/LOGO2.png')} style={styles.logoImage} />
     <View style={styles.navButtons}>
       <TouchableOpacity onPress={() => navigation.navigate('MerchantForm')}>
         <Text style={styles.navButtonText}>Para Comercios</Text>
@@ -24,6 +24,18 @@ const TopNavbar = ({ navigation }) => (
   </View>
 );
 
+const getCategoryEmoji = (categoryName) => {
+  const name = categoryName.toLowerCase();
+  if (name.includes('padel')) return '🎾';
+  if (name.includes('gym') || name.includes('gimnasio')) return '🏋️';
+  if (name.includes('muay thai')) return '🥋';
+  if (name.includes('yoga')) return '🧘';
+  if (name.includes('crossfit')) return '💪';
+  if (name.includes('pilates')) return '🧘‍♀️';
+  if (name.includes('boxeo')) return '🥊';
+  return '🤸'; // Un emoji por defecto
+};
+
 const CategoryCarousel = ({ categories }) => (
   <View style={styles.section}>
     <Text style={styles.sectionTitle}>Descubre tu próxima actividad</Text>
@@ -34,7 +46,7 @@ const CategoryCarousel = ({ categories }) => (
       keyExtractor={(item) => item.id.toString()}
       renderItem={({ item }) => (
         <View style={styles.categoryCard}>
-          <Text style={styles.categoryEmoji}>🤸</Text>
+          <Text style={styles.categoryEmoji}>{getCategoryEmoji(item.name)}</Text>
           <Text style={styles.categoryText}>{item.name}</Text>
         </View>
       )}
@@ -48,7 +60,10 @@ const VenueDashboard = ({ venues }) => (
     <Text style={styles.sectionTitle}>Explora nuestros comercios aliados</Text>
     {venues.map(venue => (
       <View key={venue.id} style={styles.venueCard}>
-        <Image source={{ uri: `https://placehold.co/600x400/1A202C/4FD1C5?text=${venue.name}` }} style={styles.venueImage} />
+        <Image 
+          source={{ uri: venue.image_url || `https://placehold.co/600x400/1A202C/4FD1C5?text=${venue.name}` }} 
+          style={styles.venueImage} 
+        />
         <View style={styles.venueInfo}>
             <Text style={styles.venueName}>{venue.name}</Text>
             <Text style={styles.venueCategory}>{venue.categories.name || 'Sin categoría'}</Text>
@@ -103,7 +118,7 @@ export default function HomeScreen({ navigation }) {
         // Fetch Venues
         const { data: venuesData, error: venuesError } = await supabase
           .from('venues')
-          .select('id, name, categories (name)'); // Join with categories
+          .select('id, name, image_url, categories (name)'); // Join with categories
         if (venuesError) throw venuesError;
         setVenues(venuesData);
 
@@ -141,8 +156,8 @@ export default function HomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#1A202C' },
-  navbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 15, borderBottomWidth: 1, borderBottomColor: '#2D3748' },
-  logo: { color: '#FFFFFF', fontSize: 20, fontWeight: 'bold' },
+  navbar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 15, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#2D3748' },
+  logoImage: { width: 120, height: 40, resizeMode: 'contain' },
   navButtons: { flexDirection: 'row' },
   navButtonText: { color: '#4FD1C5', marginLeft: 15 },
   section: { marginVertical: 15 },

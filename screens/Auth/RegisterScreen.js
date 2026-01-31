@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, View, Text, TextInput, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
+import { Alert, StyleSheet, View, Text, TextInput, TouchableOpacity, SafeAreaView, StatusBar, ScrollView, Image } from 'react-native';
 import { supabase } from '../../config/supabase';
 import AuthInfoPanel from '../../components/AuthInfoPanel';
+import VenuePreview from '../../components/VenuePreview';
 
 export default function RegisterScreen({ navigation }) {
   const [email, setEmail] = useState('');
@@ -34,7 +35,8 @@ export default function RegisterScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" />
-      <View style={styles.content}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Image source={require('../../assets/LOGO2.png')} style={styles.logoImage} />
         <AuthInfoPanel />
         <View style={styles.form}>
           <TextInput
@@ -71,7 +73,8 @@ export default function RegisterScreen({ navigation }) {
             <Text style={styles.linkText}>¿Ya tienes cuenta? Inicia Sesión</Text>
           </TouchableOpacity>
         </View>
-      </View>
+        <VenuePreview />
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -82,10 +85,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#1A202C',
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
+  },
+  logoImage: {
+    width: 200,
+    height: 80,
+    resizeMode: 'contain',
+    marginBottom: 20,
   },
   form: {
     width: '100%',
